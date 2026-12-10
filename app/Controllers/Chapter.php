@@ -33,6 +33,7 @@ final class Chapter extends Controller
 
         $this->view('front/chapter', [
             'activeNav'    => 'books',
+            'bodyClass'    => 'reader-mode',
             'pageTitle'    => $chapter['title'] . ' · ' . $book['title'],
             'pageDesc'     => excerpt_of(Markdown::text((string) $chapter['content']), 120),
             'book'         => $book,

@@ -59,6 +59,7 @@ $themeCss = ':root{' . $vars($tokens['light']) . '}'
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
 <style id="md-theme"><?= $themeCss ?></style>
 <link rel="stylesheet" href="<?= e(asset('css/md3e.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset('css/mobile.css')) ?>">
 <script>
 (function () {
   try {

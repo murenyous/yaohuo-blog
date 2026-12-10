@@ -1,0 +1,249 @@
+/* ==========================================================================
+   夭获博客 · 移动端增强（v1.3）
+   只影响 ≤720px，桌面端保持原样
+   ========================================================================== */
+
+@media (max-width: 720px) {
+
+  /* ---------- 基础节奏 ---------- */
+  .container { padding: 0 16px; }
+  .page-wrap { padding-top: 24px; padding-bottom: 24px; }
+  .page-head { margin-bottom: 20px; }
+  .page-eyebrow { font-size: 10.5px; letter-spacing: .16em; margin-bottom: 6px; }
+  .page-title { font-size: 27px; letter-spacing: -.025em; }
+  .page-sub { font-size: 13.5px; line-height: 1.6; margin-top: 6px; }
+
+  .section { margin-top: 44px; }
+  .section-head { margin-bottom: 14px; gap: 8px; }
+  .section-title { font-size: 21px; }
+  .section-sub { font-size: 12.5px; margin-top: 2px; }
+  .section-link { font-size: 12.5px; padding: 4px 0; }
+
+  /* 输入框 16px，避免 iOS 聚焦时自动放大 */
+  .field-sm input, .field-sm textarea, .input, .textarea, .select { font-size: 16px; }
+  .field-sm { display: block; font-size: 12.5px; }
+  .field-sm input, .field-sm textarea, .field-sm select { display: block; width: 100%; margin-top: 6px; }
+  .field-sm em { display: inline; margin-left: 4px; }
+  .btn { min-height: 44px; }
+
+  /* ---------- 顶栏 ---------- */
+  .app-bar-inner { height: 58px; padding: 0 14px; gap: 8px; }
+  .brand { gap: 9px; }
+  .brand-avatar { width: 34px; height: 34px; border-radius: 11px; }
+  .brand-text strong { font-size: 14px; }
+  .icon-btn { width: 40px; height: 40px; }
+  .app-bar-actions { gap: 2px; }
+
+  /* ---------- 首页 Hero ---------- */
+  .hero { padding: 10px 0 0; }
+  .hero-inner { padding: 22px 20px 18px; gap: 16px; border-radius: 26px; }
+  .hero-eyebrow { font-size: 10px; letter-spacing: .18em; margin-bottom: 7px; }
+  .hero-name { font-size: 30px; letter-spacing: -.035em; margin-bottom: 6px; }
+  .hero-sub { font-size: 14px; line-height: 1.6; }
+  .hero-social { margin-top: 12px; gap: 6px; }
+  .social-chip { padding: 6px 11px; font-size: 12px; }
+  .social-chip .icon { width: 15px; height: 15px; }
+  .hero-actions { margin-top: 16px; gap: 8px; }
+  .hero-actions .btn { flex: 1; min-width: 0; padding: 10px 12px; font-size: 13.5px; }
+  .hero-side { display: block; width: 100%; }
+  .hero-avatar { display: none; }
+  .hero-stats { gap: 6px; }
+  .stat { padding: 10px 4px; border-radius: 16px; }
+  .stat-num { font-size: 18px; }
+  .stat-label { font-size: 10.5px; }
+
+  /* ---------- 文章卡片 ---------- */
+  .post-grid, .post-grid-2, .post-grid-3 { gap: 12px; }
+  .post-card {
+    border-radius: 20px;
+    background: var(--md-surface-container-lowest);
+    border-color: color-mix(in srgb, var(--md-outline-variant) 60%, transparent);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .03);
+  }
+  .post-card-body { padding: 16px 16px 14px; gap: 6px; }
+  .post-card-meta { font-size: 11px; gap: 7px; }
+  .post-card-title { font-size: 17px; line-height: 1.42; }
+  .post-card-desc { font-size: 13px; line-height: 1.6; }
+  .post-card-foot { padding-top: 4px; }
+  .chip { font-size: 11.5px; padding: 5px 10px; }
+  .chip-sm { font-size: 11px; padding: 4px 9px; }
+
+  /* ---------- 列表页：分类横滑 ---------- */
+  .mobile-chips {
+    display: flex !important;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 16px 14px;
+    margin: 0 -16px 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobile-chips::-webkit-scrollbar { display: none; }
+  .mobile-chips .chip { flex: none; }
+  .layout-sidebar .sidebar { display: none; }
+
+  /* ---------- 文章页 ---------- */
+  .article-wrap { padding-top: 16px; }
+  .article-head { margin-bottom: 20px; }
+  .article-meta { font-size: 11.5px; gap: 6px; margin-bottom: 10px; }
+  .article-title { font-size: 24px; line-height: 1.34; letter-spacing: -.03em; }
+  .article-summary { font-size: 14px; line-height: 1.7; margin-top: 10px; }
+  .article-tags { margin-top: 14px; }
+  .article-cover { margin: 20px -16px; border-radius: 0; }
+  .article-cover img { max-height: 300px; }
+
+  .prose { font-size: 16.5px; line-height: 1.9; }
+  .prose p { margin-bottom: 1.2em; }
+  .prose h2 { font-size: 1.28em; margin: 1.6em 0 .55em; padding-left: 12px; }
+  .prose h3 { font-size: 1.1em; }
+  .prose pre { font-size: 12.5px; padding: 14px 16px; border-radius: 14px; }
+  .prose .table-wrap table { min-width: 520px; }
+  .prose blockquote { padding: 14px 16px; margin: 1.2em 0; }
+
+  .article-actions { margin: 28px 0 20px; gap: 8px; }
+  .article-actions .btn { flex: 1; padding: 10px 12px; font-size: 13.5px; }
+  .prev-next { grid-template-columns: 1fr; gap: 8px; }
+  .prev-next .prev-next-item { padding: 14px 16px; }
+  .related-section { margin-top: 44px; }
+  .related-card { padding: 16px 18px; }
+
+  /* ---------- 阅读器（章节） ---------- */
+  body.reader-mode .app-bar,
+  body.reader-mode .bottom-nav { display: none !important; }
+  body.reader-mode { padding-bottom: 0; }
+  .reader { padding-top: 0; }
+  .reader-wrap { padding: 0 20px; }
+  .reader-top {
+    position: sticky; top: 0; z-index: 20;
+    margin: 0 -20px 16px; padding: 12px 20px;
+    background: color-mix(in srgb, var(--md-surface) 88%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4);
+    border-bottom: 1px solid color-mix(in srgb, var(--md-outline-variant) 45%, transparent);
+  }
+  .reader-head { margin-bottom: 26px; }
+  .reader-chapter-no { font-size: 11px; margin-bottom: 8px; }
+  .reader-title { font-size: 24px; line-height: 1.35; }
+  .reader-meta { font-size: 11.5px; margin-top: 10px; }
+  .reader-body { font-size: 17.5px; line-height: 1.95; }
+  .reader-body p { margin-bottom: 1.3em; }
+  .reader-nav { grid-template-columns: 1fr; gap: 8px; margin: 34px 0 10px; }
+  .reader-nav-btn { padding: 14px 16px; }
+  .reader-nav-btn small { font-size: 10.5px; }
+  .chapter-drawer { width: 86vw; border-radius: 24px 0 0 24px; }
+
+  /* ---------- 书目：手机改横排 ---------- */
+  .book-grid { gap: 12px; }
+  .book-card {
+    flex-direction: row; align-items: center; gap: 14px;
+    padding: 12px;
+    background: var(--md-surface-container-lowest);
+    border: 1px solid color-mix(in srgb, var(--md-outline-variant) 60%, transparent);
+    border-radius: 20px;
+  }
+  .book-card .book-cover { width: 76px; aspect-ratio: 3 / 4; border-radius: 12px; }
+  .book-card .book-cover-fallback { font-size: 18px; }
+  .book-status { top: 6px; left: 6px; font-size: 9px; padding: 2px 6px; }
+  .book-info { gap: 3px; }
+  .book-title { font-size: 15.5px; }
+  .book-meta { font-size: 11.5px; }
+  .book-desc { font-size: 12.5px; -webkit-line-clamp: 2; }
+
+  .book-hero { gap: 16px; }
+  .book-hero-cover { width: 118px; border-radius: 16px; }
+  .book-hero-main { gap: 8px; }
+  .book-hero .page-title { font-size: 24px; }
+  .book-hero-actions { gap: 8px; margin-top: 4px; }
+  .book-hero-actions .btn { flex: 1; padding: 10px 12px; font-size: 13px; }
+  .chapter-list .chapter-item { padding: 11px 10px; font-size: 13.5px; }
+
+  /* ---------- 作品 ---------- */
+  .works-grid { gap: 14px; }
+  .work-item { border-radius: 22px; }
+  .work-item-cover, .work-cover { aspect-ratio: 4 / 3; }
+  .work-item-body { padding: 16px 18px 18px; }
+  .work-item-head h3 { font-size: 17px; }
+  .work-item-desc { font-size: 13px; }
+
+  /* ---------- 摄影 ---------- */
+  .photo-mosaic { gap: 8px; grid-auto-rows: 148px; }
+  .photo-tile { border-radius: 16px; }
+  .album-grid { gap: 14px; }
+  .album-cover { border-radius: 20px; }
+  .album-info h3 { font-size: 15px; }
+  .masonry { columns: 2; column-gap: 8px; }
+  .masonry-item { margin-bottom: 8px; border-radius: 14px; }
+
+  /* ---------- 友链 ---------- */
+  .links-head { align-items: flex-start; gap: 12px; }
+  .links-head .btn { width: 100%; }
+  .link-apply { margin-top: 40px; }
+  .link-info-card, .link-form { padding: 18px; border-radius: 20px; }
+  .link-info-head img { width: 48px; height: 48px; border-radius: 15px; }
+  .link-steps { gap: 7px; }
+  .link-form-foot { flex-direction: column; align-items: stretch; gap: 10px; }
+  .link-form-foot .btn { width: 100%; }
+
+  /* ---------- 关于 ---------- */
+  .about-head { margin-bottom: 24px; }
+  .about-avatar { width: 88px; height: 88px; border-radius: 28px; }
+  .about-card { padding: 20px 18px; border-radius: 20px; }
+
+  /* ---------- 搜索 / 归档 ---------- */
+  .search-big { padding: 6px 6px 6px 16px; margin-top: 16px; }
+  .search-big input { font-size: 16px; }
+  .search-result { padding: 16px 18px; }
+  .archive-month { padding: 16px 18px; }
+
+  /* ---------- 页脚 / 底栏 ---------- */
+  .site-footer { margin-top: 56px; }
+  .footer-inner { padding: 30px 16px 92px; gap: 18px; }
+  .footer-brand img { width: 38px; height: 38px; border-radius: 12px; }
+  .footer-nav { gap: 4px 14px; font-size: 12.5px; }
+  .footer-meta { font-size: 11.5px; }
+  .bottom-nav { padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+  .bottom-link { font-size: 10px; gap: 2px; }
+  .bottom-icon { width: 48px; height: 28px; }
+  .fab { right: 14px; bottom: 82px; width: 46px; height: 46px; border-radius: 16px; }
+
+  /* ---------- 评论 ---------- */
+  .comments { margin-top: 40px; padding-bottom: 24px; }
+  .comment { padding: 14px 16px; border-radius: 18px; }
+  .comment.is-child { margin-left: 16px; }
+  .comment-form { padding: 18px; border-radius: 20px; }
+  .comment-avatar { width: 36px; height: 36px; font-size: 14px; }
+
+  /* ---------- 空状态 ---------- */
+  .empty-state { padding: 44px 18px; border-radius: 20px; }
+  .empty-icon { width: 58px; height: 58px; border-radius: 20px; }
+}
+
+/* 更小屏（≤360）再收一档 */
+@media (max-width: 360px) {
+  .hero-name { font-size: 27px; }
+  .stat-label { font-size: 10px; }
+  .page-title { font-size: 25px; }
+  .article-title { font-size: 22px; }
+}
+
+/* 区块标题：手机上标题与「全部」同一行 */
+@media (max-width: 720px) {
+  .section-head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .section-head .section-link { flex: none; white-space: nowrap; padding-bottom: 2px; }
+}
+
+/* 作品封面与相册：手机上更紧凑 */
+@media (max-width: 720px) {
+  .work-item-cover { aspect-ratio: 16 / 9; max-height: 220px; }
+  .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .album-cover { border-radius: 16px; }
+  .album-info h3 { font-size: 14px; }
+  .album-info p { font-size: 11.5px; -webkit-line-clamp: 1; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+  .album-count { font-size: 10px; padding: 3px 7px; }
+  .prose .table-wrap { position: relative; }
+  .prose .table-wrap::after {
+    content: ""; position: sticky; right: 0; top: 0; float: right;
+    width: 24px; height: 100%;
+    background: linear-gradient(90deg, transparent, var(--md-surface));
+    pointer-events: none; margin-left: -24px;
+  }
+}

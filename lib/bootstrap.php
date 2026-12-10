@@ -5,7 +5,7 @@
 declare(strict_types=1);
 
 define('YH_ROOT', dirname(__DIR__));
-define('APP_VERSION', '1.2.0');
+define('APP_VERSION', '1.3.0');
 
 require YH_ROOT . '/lib/helpers.php';
 

@@ -425,3 +425,29 @@ body.admin-body { display: block; background: var(--md-surface-container-lowest)
   .settings-grid { grid-template-columns: 1fr; }
   .photo-caption-row { flex-wrap: wrap; }
 }
+
+/* ---------- 后台移动端（v1.3） ---------- */
+@media (max-width: 720px) {
+  .admin-top { padding: 10px 14px; min-height: 60px; gap: 10px; }
+  .admin-top-title h1 { font-size: 16px; }
+  .admin-top-title p { font-size: 11px; }
+  .admin-content { padding: 14px; }
+  .admin-page-head { margin-bottom: 16px; }
+  .admin-h2 { font-size: 18px; }
+  .admin-user img { width: 30px; height: 30px; }
+
+  .editor-title-input { font-size: 20px; padding: 4px 0; }
+  .editor-toolbar { padding: 6px 8px; gap: 2px; }
+  .tool-btn { width: 32px; height: 32px; }
+  .editor-body textarea { min-height: 360px; padding: 16px; font-size: 13px; }
+  .editor-card { padding: 14px; border-radius: 18px; }
+  .form-card { padding: 16px; border-radius: 18px; }
+  .stat-card { border-radius: 18px; }
+  .data-table th, .data-table td { padding: 10px; font-size: 12px; }
+  .comment-admin-item { padding: 14px; }
+  .comment-admin-content, .comment-admin-actions { margin-left: 0; }
+  .comment-reply-box { margin-left: 0; }
+  .settings-grid { gap: 12px; }
+  .book-admin-grid, .works-admin-grid, .album-admin-grid { grid-template-columns: 1fr; }
+  .form-actions [type="submit"], .form-actions .btn { width: 100%; }
+}

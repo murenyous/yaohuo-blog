@@ -14,6 +14,13 @@
     <p class="page-sub"><?= e($subheading) ?></p>
   </header>
 
+  <div class="mobile-chips mobile-only">
+    <a class="chip <?= empty($currentCat) ? 'is-active' : '' ?>" href="<?= e(url('posts')) ?>">全部</a>
+    <?php foreach ($categories as $cat): ?>
+      <a class="chip <?= (isset($currentCat) && (int) $currentCat === (int) $cat['id']) ? 'is-active' : '' ?>" href="<?= e(url('category/' . $cat['id'])) ?>"><?= e($cat['name']) ?></a>
+    <?php endforeach; ?>
+  </div>
+
   <div class="layout-sidebar">
     <div class="main-col">
       <?php if (!$posts): ?>
