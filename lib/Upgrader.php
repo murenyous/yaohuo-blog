@@ -45,7 +45,7 @@ final class Upgrader
             $siteHost = (string) (parse_url($siteUrl, PHP_URL_HOST) ?: $siteUrl);
             $defaults = [
                 'schema_version'      => (string) self::VERSION,
-                'github_url'          => 'https://github.com/lxlovo/yaohuo-blog',
+                'github_url'          => 'https://github.com/murenyous/yaohuo-blog',
                 'link_site_name'      => (string) Settings::get('site_name', ''),
                 'link_site_url'       => $siteHost,
                 'link_site_icon'      => rtrim($siteUrl, '/') . '/assets/img/avatar.jpg',

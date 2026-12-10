@@ -176,7 +176,7 @@ $field = static fn (string $key, string $default = ''): string => (string) ($s[$
       <label class="check-row"><input type="checkbox" name="link_auto_check" value="1" <?= $field('link_auto_check', '1') === '1' ? 'checked' : '' ?>><span>提交时自动抓取对方的友链页，检测是否包含本站链接</span></label>
       <div class="field-block">
         <span class="field-label">GitHub 仓库 <small class="admin-muted">页脚「站点名」会链接到这里</small></span>
-        <input class="input" type="text" name="github_url" value="<?= e($field('github_url', 'https://github.com/lxlovo/yaohuo-blog')) ?>" placeholder="https://github.com/用户名/仓库">
+        <input class="input" type="text" name="github_url" value="<?= e($field('github_url', 'https://github.com/murenyous/yaohuo-blog')) ?>" placeholder="https://github.com/用户名/仓库">
       </div>
     </div>
   </section>

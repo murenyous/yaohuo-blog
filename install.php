@@ -346,7 +346,7 @@ function default_settings(string $name, string $subtitle, string $base, string $
         'footer_powered'    => '1',
         'maintenance'       => '0',
         'schema_version'    => '3',
-        'github_url'        => 'https://github.com/lxlovo/yaohuo-blog',
+        'github_url'        => 'https://github.com/murenyous/yaohuo-blog',
         'link_site_name'    => $name,
         'link_site_url'     => (string) parse_url($base, PHP_URL_HOST),
         'link_site_icon'    => $base . '/assets/img/avatar.jpg',
