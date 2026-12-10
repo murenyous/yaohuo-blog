@@ -1,0 +1,256 @@
+-- 夭获博客 · 数据库结构 (MySQL 5.7+ / MariaDB 10.4+)
+-- 字符集统一 utf8mb4
+
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- 管理员
+CREATE TABLE IF NOT EXISTS `users` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `username` VARCHAR(60) NOT NULL,
+  `password` VARCHAR(255) NOT NULL,
+  `nickname` VARCHAR(60) NOT NULL DEFAULT '',
+  `avatar` VARCHAR(255) NOT NULL DEFAULT '',
+  `email` VARCHAR(120) NOT NULL DEFAULT '',
+  `bio` VARCHAR(255) NOT NULL DEFAULT '',
+  `role` VARCHAR(20) NOT NULL DEFAULT 'admin',
+  `last_login_at` DATETIME NULL DEFAULT NULL,
+  `last_login_ip` VARCHAR(45) NOT NULL DEFAULT '',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_username` (`username`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 文章
+CREATE TABLE IF NOT EXISTS `posts` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `title` VARCHAR(200) NOT NULL,
+  `summary` VARCHAR(500) NOT NULL DEFAULT '',
+  `content` MEDIUMTEXT NULL,
+  `format` VARCHAR(10) NOT NULL DEFAULT 'markdown',
+  `cover` VARCHAR(255) NOT NULL DEFAULT '',
+  `category_id` INT UNSIGNED NOT NULL DEFAULT 0,
+  `status` VARCHAR(12) NOT NULL DEFAULT 'published',
+  `is_top` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `views` INT UNSIGNED NOT NULL DEFAULT 0,
+  `likes` INT UNSIGNED NOT NULL DEFAULT 0,
+  `allow_comment` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `published_at` DATETIME NULL DEFAULT NULL,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_status_pub` (`status`, `published_at`),
+  KEY `idx_category` (`category_id`),
+  KEY `idx_top` (`is_top`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 分类
+CREATE TABLE IF NOT EXISTS `categories` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(60) NOT NULL,
+  `slug` VARCHAR(80) NOT NULL DEFAULT '',
+  `description` VARCHAR(255) NOT NULL DEFAULT '',
+  `sort` INT NOT NULL DEFAULT 0,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_sort` (`sort`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 标签
+CREATE TABLE IF NOT EXISTS `tags` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(60) NOT NULL,
+  `count` INT UNSIGNED NOT NULL DEFAULT 0,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_name` (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 文章-标签
+CREATE TABLE IF NOT EXISTS `post_tags` (
+  `post_id` INT UNSIGNED NOT NULL,
+  `tag_id` INT UNSIGNED NOT NULL,
+  PRIMARY KEY (`post_id`, `tag_id`),
+  KEY `idx_tag` (`tag_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 书籍
+CREATE TABLE IF NOT EXISTS `books` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `title` VARCHAR(200) NOT NULL,
+  `cover` VARCHAR(255) NOT NULL DEFAULT '',
+  `intro` TEXT NULL,
+  `author` VARCHAR(60) NOT NULL DEFAULT '',
+  `status` VARCHAR(12) NOT NULL DEFAULT 'serial',
+  `views` INT UNSIGNED NOT NULL DEFAULT 0,
+  `sort` INT NOT NULL DEFAULT 0,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_sort` (`sort`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 章节
+CREATE TABLE IF NOT EXISTS `chapters` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `book_id` INT UNSIGNED NOT NULL,
+  `title` VARCHAR(200) NOT NULL,
+  `content` MEDIUMTEXT NULL,
+  `word_count` INT UNSIGNED NOT NULL DEFAULT 0,
+  `sort` INT NOT NULL DEFAULT 0,
+  `status` VARCHAR(12) NOT NULL DEFAULT 'published',
+  `views` INT UNSIGNED NOT NULL DEFAULT 0,
+  `published_at` DATETIME NULL DEFAULT NULL,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_book_sort` (`book_id`, `sort`),
+  KEY `idx_status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 相册
+CREATE TABLE IF NOT EXISTS `albums` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `title` VARCHAR(120) NOT NULL,
+  `cover` VARCHAR(255) NOT NULL DEFAULT '',
+  `description` VARCHAR(500) NOT NULL DEFAULT '',
+  `sort` INT NOT NULL DEFAULT 0,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_sort` (`sort`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 照片
+CREATE TABLE IF NOT EXISTS `photos` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `album_id` INT UNSIGNED NOT NULL,
+  `file` VARCHAR(255) NOT NULL,
+  `thumb` VARCHAR(255) NOT NULL DEFAULT '',
+  `caption` VARCHAR(200) NOT NULL DEFAULT '',
+  `taken_at` DATETIME NULL DEFAULT NULL,
+  `sort` INT NOT NULL DEFAULT 0,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_album_sort` (`album_id`, `sort`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 作品
+CREATE TABLE IF NOT EXISTS `works` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `title` VARCHAR(120) NOT NULL,
+  `cover` VARCHAR(255) NOT NULL DEFAULT '',
+  `summary` VARCHAR(500) NOT NULL DEFAULT '',
+  `tech_stack` VARCHAR(255) NOT NULL DEFAULT '',
+  `url` VARCHAR(255) NOT NULL DEFAULT '',
+  `repo` VARCHAR(255) NOT NULL DEFAULT '',
+  `is_featured` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `sort` INT NOT NULL DEFAULT 0,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_sort` (`sort`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 评论（文章与章节共用）
+CREATE TABLE IF NOT EXISTS `comments` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `target_type` VARCHAR(10) NOT NULL DEFAULT 'post',
+  `target_id` INT UNSIGNED NOT NULL DEFAULT 0,
+  `parent_id` INT UNSIGNED NOT NULL DEFAULT 0,
+  `nickname` VARCHAR(60) NOT NULL,
+  `email` VARCHAR(120) NOT NULL DEFAULT '',
+  `website` VARCHAR(255) NOT NULL DEFAULT '',
+  `content` TEXT NOT NULL,
+  `ip_hash` VARCHAR(64) NOT NULL DEFAULT '',
+  `ua` VARCHAR(255) NOT NULL DEFAULT '',
+  `status` VARCHAR(10) NOT NULL DEFAULT 'pending',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_target` (`target_type`, `target_id`, `status`),
+  KEY `idx_status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 友链
+CREATE TABLE IF NOT EXISTS `links` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(60) NOT NULL,
+  `url` VARCHAR(255) NOT NULL,
+  `avatar` VARCHAR(255) NOT NULL DEFAULT '',
+  `description` VARCHAR(255) NOT NULL DEFAULT '',
+  `sort` INT NOT NULL DEFAULT 0,
+  `status` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_sort` (`sort`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 友链申请
+CREATE TABLE IF NOT EXISTS `link_requests` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(60) NOT NULL,
+  `url` VARCHAR(255) NOT NULL,
+  `avatar` VARCHAR(255) NOT NULL DEFAULT '',
+  `description` VARCHAR(255) NOT NULL DEFAULT '',
+  `email` VARCHAR(120) NOT NULL DEFAULT '',
+  `backlink_url` VARCHAR(255) NOT NULL DEFAULT '',
+  `status` VARCHAR(12) NOT NULL DEFAULT 'pending',
+  `check_result` VARCHAR(16) NOT NULL DEFAULT '',
+  `check_note` VARCHAR(255) NOT NULL DEFAULT '',
+  `ip_hash` VARCHAR(64) NOT NULL DEFAULT '',
+  `ua` VARCHAR(255) NOT NULL DEFAULT '',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `reviewed_at` DATETIME NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_status` (`status`),
+  KEY `idx_url` (`url`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 站点设置
+CREATE TABLE IF NOT EXISTS `settings` (
+  `k` VARCHAR(60) NOT NULL,
+  `v` TEXT NULL,
+  PRIMARY KEY (`k`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 访问统计
+CREATE TABLE IF NOT EXISTS `stats_daily` (
+  `date` DATE NOT NULL,
+  `pv` INT UNSIGNED NOT NULL DEFAULT 0,
+  `uv` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `stats_ref` (
+  `date` DATE NOT NULL,
+  `source` VARCHAR(20) NOT NULL,
+  `pv` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`date`, `source`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `stats_device` (
+  `date` DATE NOT NULL,
+  `device` VARCHAR(20) NOT NULL,
+  `pv` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`date`, `device`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 搜索词
+CREATE TABLE IF NOT EXISTS `search_logs` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `keyword` VARCHAR(100) NOT NULL,
+  `ip_hash` VARCHAR(64) NOT NULL DEFAULT '',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_created` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 登录尝试
+CREATE TABLE IF NOT EXISTS `login_attempts` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `ip` VARCHAR(45) NOT NULL DEFAULT '',
+  `username` VARCHAR(60) NOT NULL DEFAULT '',
+  `attempted_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_time` (`attempted_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+SET FOREIGN_KEY_CHECKS = 1;

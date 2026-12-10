@@ -1,0 +1,31 @@
+# 夭获博客 · Apache 伪静态
+# 宝塔 / 宝塔 Windows / 虚拟主机均可使用
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # 保护程序目录与数据目录
+    RewriteRule ^(storage|lib|app|views|dev)(/|$) - [F,L]
+
+    # 存在的文件/目录直接访问
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # 其余全部交给入口
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# 上传目录禁止执行脚本
+<FilesMatch "\.(php|phtml|php3|php4|php5|phar)$">
+    <If "%{REQUEST_URI} =~ m#^/uploads/#">
+        Require all denied
+    </If>
+</FilesMatch>
+
+# 关闭目录浏览
+Options -Indexes
+
+# 默认首页
+DirectoryIndex index.php
