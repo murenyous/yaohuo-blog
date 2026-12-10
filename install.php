@@ -328,7 +328,7 @@ function default_settings(string $name, string $subtitle, string $base, string $
         'site_keywords'     => '个人博客,小说连载,技术笔记',
         'site_url'          => $base,
         'site_avatar'       => '',
-        'site_footer'       => '保留所有权利。',
+        'site_footer'       => '内容版权归作者所有 · 代码 MIT 开源',
         'site_beian'        => '',
         'site_start_year'   => date('Y'),
         'social_json'       => json_encode($social, JSON_UNESCAPED_UNICODE),

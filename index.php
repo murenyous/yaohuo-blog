@@ -1,6 +1,9 @@
 <?php
 /**
- * 夭获博客 · 唯一入口
+ * 夭获博客 (yaohuo-blog) · 唯一入口
+ *
+ * Copyright (c) 2026 夭获博客 (murenyous) · https://blog.lxlovo.top
+ * MIT License · https://github.com/murenyous/yaohuo-blog
  */
 declare(strict_types=1);
 
