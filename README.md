@@ -1,9 +1,35 @@
 # 夭获博客 (yaohuo-blog)
 
+<p align="center">
+  <a href="https://blog.lxlovo.top/"><img alt="在线演示" src="https://img.shields.io/badge/🌐_在线演示-blog.lxlovo.top-9A3E2E?style=for-the-badge"></a>
+  <a href="https://github.com/murenyous/yaohuo-blog/releases/latest"><img alt="下载压缩包" src="https://img.shields.io/badge/⬇️_下载压缩包-最新版本-2E6B4F?style=for-the-badge"></a>
+  <a href="https://github.com/murenyous/yaohuo-blog/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge"></a>
+</p>
+
 一个装在宝塔上的个人全栈博客：**原生 PHP 8.2 + MySQL，零 Composer 依赖，上传即用**，
 前台为 Material 3 Expressive 风格，后台可视化写作，同时支持小说连载、摄影相册与作品集。
 
+- 🌐 演示站点：**https://blog.lxlovo.top/**
+- ⬇️ 压缩包下载：**[Releases](https://github.com/murenyous/yaohuo-blog/releases/latest)**（`yaohuo-blog-v1.2.zip`，解压即用）
+- 📖 部署文档：[docs/02-部署文档.md](docs/02-部署文档.md)
+
 ---
+
+## 服务器要求
+
+| 项目 | 最低配置 | 推荐 |
+| --- | --- | --- |
+| CPU / 内存 | 1 核 1 GB | 2 核 2 GB 及以上 |
+| 磁盘 | 200 MB（不含图片） | 1 GB 起，随图片增长 |
+| 系统 | Linux（CentOS / Ubuntu / Debian） | 任意常见发行版 |
+| Web 服务器 | Nginx 1.20+ 或 Apache 2.4+ | Nginx + 宝塔面板 |
+| PHP | **8.1**（需 `pdo_mysql`、`mbstring`、`gd`） | **8.2** |
+| 数据库 | MySQL **5.7** / MariaDB 10.4 | MySQL 8.0 / MariaDB 10.6 |
+| 其他扩展 | `openssl`、`curl`（可选：`zip`、`exif`、`fileinfo`） | 全部开启 |
+| 备案 | 香港 / 海外服务器无需备案 | — |
+
+> 1 核 1G 的轻量云服务器足够跑个人博客（日均几千 PV）；图片多的话注意磁盘和带宽。
+> 国内服务器需要先完成 ICP 备案，域名才能访问 80/443。
 
 ## 特性
 
