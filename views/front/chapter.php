@@ -19,7 +19,7 @@ $nextUrl = $next ? url('book/' . $book['id'] . '/' . $next['id'] . '.html') : ''
       <a class="reader-back" href="<?= e(url('book/' . $book['id'])) ?>"><?= icon('left') ?><?= e($book['title']) ?></a>
       <div class="reader-tools">
         <button class="icon-btn" type="button" data-open="chapters" aria-label="目录"><?= icon('menu') ?></button>
-        <button class="icon-btn" type="button" data-open="reader-settings" aria-label="阅读设置"><?= icon('settings') ?></button>
+        <button class="icon-btn" type="button" data-open="reader-settings" aria-label="阅读设置"><?= icon('font') ?></button>
       </div>
     </nav>
 
@@ -97,4 +97,18 @@ $nextUrl = $next ? url('book/' . $book['id'] . '/' . $next['id'] . '.html') : ''
       'targetId'     => (int) $chapter['id'],
       'canComment'   => $canComment,
   ]); ?>
+</div>
+
+<div class="reader-bottom mobile-bar">
+  <?php if ($prevUrl): ?>
+    <a class="rb-item" href="<?= e($prevUrl) ?>"><?= icon('left') ?><span>上一章</span></a>
+  <?php else: ?>
+    <span class="rb-item is-disabled"><?= icon('left') ?><span>上一章</span></span>
+  <?php endif; ?>
+  <button class="rb-item" type="button" data-open="chapters"><?= icon('menu') ?><span>目录</span></button>
+  <?php if ($nextUrl): ?>
+    <a class="rb-item" href="<?= e($nextUrl) ?>"><span>下一章</span><?= icon('right') ?></a>
+  <?php else: ?>
+    <span class="rb-item is-disabled"><span>下一章</span><?= icon('right') ?></span>
+  <?php endif; ?>
 </div>

@@ -118,3 +118,30 @@ if (!empty($post['cover'])) {
       'canComment'   => $canComment,
   ]); ?>
 </div>
+
+<div class="article-bar mobile-bar">
+  <a class="ab-item" href="<?= e(url('posts')) ?>"><?= icon('article') ?><span>文章</span></a>
+  <?php if ($toc): ?>
+    <button class="ab-item" type="button" data-open="toc"><?= icon('menu') ?><span>目录</span></button>
+  <?php endif; ?>
+  <button class="ab-item" type="button" data-share><?= icon('share') ?><span>分享</span></button>
+</div>
+
+<?php if ($toc): ?>
+  <dialog class="sheet toc-sheet" id="tocSheet" aria-label="文章目录">
+    <div class="sheet-head">
+      <h3>目录</h3>
+      <button class="icon-btn" type="button" data-close="toc" aria-label="关闭"><?= icon('close') ?></button>
+    </div>
+    <div class="sheet-body">
+      <ul class="toc-list toc-list-mobile">
+        <?php foreach ($toc as $item): ?>
+          <?php if ($item['level'] > 3) { continue; } ?>
+          <li class="toc-item toc-level-<?= (int) $item['level'] ?>">
+            <a href="#<?= e($item['id']) ?>" data-close="toc"><?= e($item['text']) ?></a>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+    </div>
+  </dialog>
+<?php endif; ?>

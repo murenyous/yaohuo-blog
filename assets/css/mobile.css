@@ -247,3 +247,125 @@
     pointer-events: none; margin-left: -24px;
   }
 }
+
+/* ==========================================================================
+   v1.4 导航与阅读交互（按 MDUI / Material 规范）
+   ========================================================================== */
+
+/* 默认：返回键、页面标题、移动端固定栏都不显示 */
+.app-bar-back, .app-bar-page-title, .mobile-bar { display: none; }
+
+/* ---------- 更多面板 ---------- */
+.more-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.more-item {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 14px 6px; border-radius: 16px;
+  background: var(--md-surface-container-high);
+  font-size: 12px; font-weight: 600; color: var(--md-on-surface);
+  transition: background .2s var(--ease), transform .2s var(--ease);
+}
+.more-item:hover { background: var(--md-surface-container-highest); transform: translateY(-2px); }
+.more-item .icon { width: 22px; height: 22px; color: var(--md-primary); }
+.more-actions { display: flex; gap: 8px; }
+.more-actions .btn { flex: 1; }
+
+@media (max-width: 720px) {
+  .desktop-only { display: none !important; }
+
+  /* 顶栏：返回 + 页面标题 */
+  .app-bar-back { display: grid; width: 40px; height: 40px; margin-left: -6px; }
+  .app-bar-page-title {
+    display: block; margin-right: auto;
+    font-size: 15px; font-weight: 700; letter-spacing: -.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  body:not(.page-home) .brand { display: none; }
+  body.page-home .app-bar-page-title { display: none; }
+
+  /* 底栏“更多”是按钮 */
+  .bottom-link { border: 0; background: none; font-family: inherit; }
+  .bottom-link:active { background: var(--md-surface-container-high); }
+
+  /* 文章页底部操作条 */
+  .article-bar {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 64;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--md-surface-container) 94%, transparent);
+    backdrop-filter: blur(18px) saturate(1.4);
+    border-top: 1px solid var(--md-outline-variant);
+  }
+  .ab-item {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 6px 0; border: 0; background: none; border-radius: 12px;
+    font-size: 10.5px; font-weight: 600; color: var(--md-on-surface-variant);
+  }
+  .ab-item .icon { width: 20px; height: 20px; }
+  .ab-item:active { background: var(--md-surface-container-high); }
+  body.has-article-bar .bottom-nav { display: none !important; }
+  body.has-article-bar #main { padding-bottom: 66px; }
+
+  /* 章节阅读器底部翻页条 */
+  .reader-bottom {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 64;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--md-surface-container) 94%, transparent);
+    backdrop-filter: blur(18px) saturate(1.4);
+    border-top: 1px solid var(--md-outline-variant);
+  }
+  .rb-item {
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    height: 44px; border: 0; border-radius: 12px;
+    background: var(--md-surface-container-high);
+    font-size: 13px; font-weight: 650; color: var(--md-on-surface);
+  }
+  .rb-item .icon { width: 18px; height: 18px; }
+  .reader-bottom .rb-item:nth-child(2) {
+    background: var(--md-secondary-container); color: var(--md-on-secondary-container);
+    padding: 0 18px;
+  }
+  .rb-item.is-disabled { opacity: .35; pointer-events: none; }
+  body.reader-mode #main { padding-bottom: 72px; }
+
+  /* 目录弹层 */
+  .toc-list-mobile { max-height: 58vh; overflow: auto; }
+  .toc-list-mobile .toc-item a { font-size: 14px; padding: 11px 0 11px 14px; }
+  .toc-list-mobile .toc-level-3 a { padding-left: 26px; font-size: 13px; }
+}
+
+@media (max-width: 720px) {
+  /* 底栏更实，避免内容透出 */
+  .bottom-nav { background: color-mix(in srgb, var(--md-surface-container) 97%, transparent); }
+
+  /* 书籍详情：封面与信息横排，去掉重复的「返回书架」 */
+  .book-hero { flex-direction: row; align-items: flex-start; gap: 14px; }
+  .book-hero-cover { width: 96px; border-radius: 14px; }
+  .book-hero-main { flex: 1; min-width: 0; padding-top: 0; gap: 8px; }
+  .book-hero .page-title { font-size: 22px; }
+  .book-hero-meta { font-size: 12px; }
+  .book-hero-actions .btn { flex: 1; }
+  .crumbs { display: none; }
+}
+
+/* 首页 Hero 再压一档：首屏能看到第一篇文章 */
+@media (max-width: 720px) {
+  .hero-inner { padding: 18px 18px 16px; gap: 12px; border-radius: 24px; }
+  .hero-eyebrow { font-size: 9.5px; margin-bottom: 6px; letter-spacing: .2em; }
+  .hero-name { font-size: 26px; margin-bottom: 4px; }
+  .hero-sub { font-size: 13px; }
+  .hero-social { display: none; }
+  .hero-actions { margin-top: 12px; gap: 8px; }
+  .hero-actions .btn { min-height: 42px; font-size: 13px; padding: 8px 10px; }
+  .hero-side { margin-top: 2px; }
+  .stat { padding: 8px 4px; border-radius: 14px; }
+  .stat-num { font-size: 17px; }
+  .stat-label { font-size: 10px; }
+  .home-body .section:first-child { margin-top: 34px; }
+}
+
+@media (max-width: 720px) {
+  /* 只有两项时也均分 */
+  .article-bar { grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .more-item.is-active { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+}

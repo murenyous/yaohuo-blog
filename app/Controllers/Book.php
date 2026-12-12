@@ -39,6 +39,8 @@ final class Book extends Controller
 
         $this->view('front/book', [
             'activeNav'   => 'books',
+            'backUrl'     => url('books'),
+            'pageHeading' => '连载',
             'pageTitle'   => $book['title'],
             'pageDesc'    => excerpt_of(Markdown::text((string) $book['intro']), 120),
             'ogImage'     => $book['cover'] ? upload_url($book['cover']) : '',

@@ -17,6 +17,7 @@ install.lock
 !/uploads/.gitkeep
 
 # 开发辅助
+/storage/shots/
 /dev/
 *.log
 

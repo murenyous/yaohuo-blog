@@ -37,7 +37,7 @@
     } catch (e) {}
   })();
 
-  /* ---------------- 主题 ---------------- */
+  /* ---------------- 主题（配色由后台配置，这里只保留明暗切换） ---------------- */
   var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
   function resolveMode(mode) {
     if (mode === 'auto') return mq && mq.matches ? 'dark' : 'light';
@@ -50,11 +50,13 @@
     html.setAttribute('data-theme', resolved);
     html.setAttribute('data-seed', seed);
     html.style.colorScheme = resolved;
-    $$('#themeSheet [data-mode]').forEach(function (b) {
-      b.classList.toggle('is-active', b.getAttribute('data-mode') === mode);
-    });
-    $$('#themeSheet .swatch').forEach(function (b) {
-      b.classList.toggle('is-active', b.getAttribute('data-seed') === seed);
+    var isDark = resolved === 'dark';
+    $$('[data-theme-toggle]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      var state = btn.querySelector('.side-theme-state');
+      if (state) state.textContent = isDark ? '开' : '关';
+      var iconBox = btn.querySelector('.side-theme-icon');
+      if (iconBox) iconBox.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-' + (isDark ? 'sun' : 'moon') + '"></use></svg>';
     });
   }
   if (mq && mq.addEventListener) {
@@ -64,57 +66,64 @@
   }
   applyTheme();
 
-  $$('#themeSheet [data-mode]').forEach(function (btn) {
+  $$('[data-theme-toggle]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      store.set('yh-mode', btn.getAttribute('data-mode'));
+      var next = resolveMode(store.get('yh-mode', 'auto')) === 'dark' ? 'light' : 'dark';
+      store.set('yh-mode', next);
       applyTheme();
     });
   });
-  $$('#themeSheet .swatch').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      store.set('yh-seed', btn.getAttribute('data-seed'));
-      applyTheme();
-    });
-  });
-  var resetBtn = $('#themeSheet [data-theme-reset]');
-  if (resetBtn) {
-    resetBtn.addEventListener('click', function () {
-      store.del('yh-mode');
-      store.del('yh-seed');
-      applyTheme();
-      flash('已恢复默认外观');
-    });
-  }
 
+  /* ---------------- 侧边栏 ---------------- */
+  var sideEl = $('#siteSide');
+  var sideScrim = $('#sideScrim');
+  function setSide(open) {
+    if (!sideEl) return;
+    sideEl.classList.toggle('is-open', open);
+    if (sideScrim) sideScrim.hidden = !open;
+    document.body.classList.toggle('side-open', open);
+    if (open) {
+      var input = sideEl.querySelector('input[type="search"]');
+      if (input) setTimeout(function () { input.focus(); }, 260);
+    }
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-open="side"]')) { e.preventDefault(); setSide(true); return; }
+    if (e.target.closest('[data-close="side"]')) { e.preventDefault(); setSide(false); return; }
+    if (sideScrim && e.target === sideScrim) { setSide(false); return; }
+    if (sideEl && sideEl.classList.contains('is-open') && e.target.closest('.side-nav a, .side-foot a')) {
+      setSide(false);
+    }
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 980) setSide(false);
+  });
   /* ---------------- 面板（抽屉 / 对话框） ---------------- */
   var panels = {
-    theme: function () { return $('#themeSheet'); },
-    search: function () { return $('#searchSheet'); },
-    'reader-settings': function () { return $('#readerSheet'); }
+    'reader-settings': function () { return $('#readerSheet'); },
+    toc: function () { return $('#tocSheet'); }
   };
   function lockScroll(lock) {
     document.body.style.overflow = lock ? 'hidden' : '';
   }
   function openPanel(name) {
-    if (name === 'menu') {
-      var drawer = $('#drawer');
-      if (drawer) { drawer.hidden = false; lockScroll(true); }
-      return;
-    }
+
     if (name === 'chapters') {
       var cd = $('#chapterDrawer');
       if (cd) { cd.hidden = false; lockScroll(true); }
       return;
     }
     var el = panels[name] && panels[name]();
-    if (el && el.showModal) el.showModal();
+    if (el && el.showModal) {
+      // 同一时间只保留一个弹层，避免叠加
+      Array.prototype.slice.call(document.querySelectorAll('dialog.sheet[open]')).forEach(function (d) {
+        if (d !== el) d.close();
+      });
+      el.showModal();
+    }
   }
   function closePanel(name) {
-    if (name === 'menu') {
-      var drawer = $('#drawer');
-      if (drawer) { drawer.hidden = true; lockScroll(false); }
-      return;
-    }
+
     if (name === 'chapters') {
       var cd = $('#chapterDrawer');
       if (cd) { cd.hidden = true; lockScroll(false); }
@@ -133,7 +142,14 @@
     var closer = e.target.closest('[data-close]');
     if (closer) {
       e.preventDefault();
+      var href = closer.getAttribute('href') || '';
       closePanel(closer.getAttribute('data-close'));
+      if (href.charAt(0) === '#') {
+        var target = document.getElementById(href.slice(1));
+        if (target) {
+          setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+        }
+      }
     }
   });
   $$('dialog.sheet').forEach(function (dlg) {
@@ -479,5 +495,30 @@
     } else {
       window.YHFlash ? YHFlash(text) : alert(text);
     }
+  });
+})();
+
+/* ---------------- 页面转场 ---------------- */
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var supported = 'onpagereveal' in window || ('startViewTransition' in document && CSS.supports && CSS.supports('view-transition-name: root'));
+  if (supported || reduce) return;
+
+  document.body.classList.add('yh-enter');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('javascript:') === 0) return;
+    if (a.target === '_blank' || a.hasAttribute('download')) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.host && a.host !== location.host) return;
+    if (a.pathname === location.pathname && a.search === location.search) return;
+    e.preventDefault();
+    document.body.classList.add('yh-leaving');
+    setTimeout(function () { location.href = a.href; }, 150);
+  });
+  window.addEventListener('pageshow', function () {
+    document.body.classList.remove('yh-leaving');
   });
 })();

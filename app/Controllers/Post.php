@@ -110,6 +110,9 @@ final class Post extends Controller
 
         $this->view('front/post', [
             'activeNav'   => 'posts',
+            'backUrl'     => url('posts'),
+            'pageHeading' => '文章',
+            'bodyClass'   => 'has-article-bar',
             'pageTitle'   => $post['title'],
             'pageDesc'    => $summary,
             'ogImage'     => $post['cover'] ? upload_url($post['cover']) : '',
@@ -136,11 +139,12 @@ final class Post extends Controller
         }
 
         $this->view('front/archive', [
-            'activeNav' => 'posts',
-            'pageTitle' => '归档',
-            'months'    => $months,
-            'month'     => $month,
-            'posts'     => $posts,
+            'activeNav'   => 'archive',
+            'pageTitle'   => '归档',
+            'pageHeading' => '归档',
+            'months'      => $months,
+            'month'       => $month,
+            'posts'       => $posts,
         ]);
     }
 }

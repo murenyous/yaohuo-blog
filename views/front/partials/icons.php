@@ -39,4 +39,5 @@
     <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2M12 18.5v2M20.5 12h-2M5.5 12h-2M18 6l-1.4 1.4M7.4 16.6L6 18M18 18l-1.4-1.4M7.4 7.4L6 6"/></symbol>
     <symbol id="i-folder-open" viewBox="0 0 24 24"><path d="M3.5 7h5l2 2.5h10v9.5h-17z"/><path d="M3.5 19l2-7h15"/></symbol>
+    <symbol id="i-font" viewBox="0 0 24 24"><path d="M3 18l4.6-11h3L15.2 18M4.9 14.2h5.4"/><circle cx="18.4" cy="14.2" r="2.4"/><path d="M20.8 11.8V18"/></symbol>
 </svg>

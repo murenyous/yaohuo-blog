@@ -31,6 +31,8 @@ final class Album extends Controller
 
         $this->view('front/album', [
             'activeNav'    => 'photos',
+            'backUrl'      => url('photos'),
+            'pageHeading'  => '摄影',
             'pageTitle'    => $album['title'],
             'pageDesc'     => $album['description'],
             'ogImage'      => $photos ? upload_url($photos[0]['thumb']) : '',
