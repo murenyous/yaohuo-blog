@@ -31,7 +31,7 @@ final class SettingController extends AdminController
     {
         $textKeys = [
             'site_name', 'site_subtitle', 'site_description', 'site_keywords', 'site_url',
-            'site_footer', 'site_beian', 'site_start_year', 'per_page', 'comment_mode',
+            'site_footer', 'site_beian', 'site_beian_url', 'site_start_year', 'per_page', 'comment_mode',
             'theme_seed', 'theme_custom_seed', 'theme_default_mode', 'links_intro', 'footer_powered',
             'github_url', 'link_site_name', 'link_site_url', 'link_site_icon', 'link_site_desc',
             'mail_host', 'mail_port', 'mail_secure', 'mail_user', 'mail_pass', 'mail_from', 'mail_to',

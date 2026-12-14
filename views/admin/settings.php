@@ -46,9 +46,13 @@ $field = static fn (string $key, string $default = ''): string => (string) ($s[$
             <input class="input" type="text" name="site_start_year" value="<?= e($field('site_start_year', date('Y'))) ?>">
           </div>
           <div class="field-block">
-            <span class="field-label">备案号 <small class="admin-muted">没有就留空</small></span>
+            <span class="field-label">备案文字 <small class="admin-muted">显示在页脚的文字</small></span>
             <input class="input" type="text" name="site_beian" value="<?= e($field('site_beian')) ?>">
           </div>
+        </div>
+        <div class="field-block">
+          <span class="field-label">备案链接 <small class="admin-muted">点击备案文字跳转的地址，留空则只显示不跳转</small></span>
+          <input class="input" type="text" name="site_beian_url" value="<?= e($field('site_beian_url', 'https://beian.miit.gov.cn/')) ?>" placeholder="https://beian.miit.gov.cn/">
         </div>
         <div class="field-block">
           <span class="field-label">页脚文案</span>

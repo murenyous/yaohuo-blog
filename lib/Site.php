@@ -27,6 +27,7 @@ final class Site
             'noIndex'      => false,
             'footerText'   => (string) Settings::get('site_footer', ''),
             'beian'        => (string) Settings::get('site_beian', ''),
+            'beianUrl'     => (string) Settings::get('site_beian_url', 'https://beian.miit.gov.cn/'),
             'startYear'    => (string) Settings::get('site_start_year', date('Y')),
         ];
     }

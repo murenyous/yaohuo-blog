@@ -30,6 +30,7 @@ return [
     ['POST', '/links/apply',             'Page@applyLink'],
 
     ['GET',  '/search',                  'Search@index'],
+    ['GET',  '/rss',                     'Page@rss'],
     ['GET',  '/rss.xml',                 'Feed@rss'],
     ['GET',  '/feed',                    'Feed@rss'],
     ['GET',  '/sitemap.xml',             'Feed@sitemap'],

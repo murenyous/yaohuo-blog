@@ -1079,3 +1079,51 @@ a.chip:hover { background: var(--md-secondary-container); color: var(--md-on-sec
 
 /* 分类横滑的选中态 */
 .chip.is-active { background: var(--md-primary); color: var(--md-on-primary); font-weight: 650; }
+
+/* ---------- RSS 订阅页 ---------- */
+.rss-panel {
+  margin-top: 26px;
+  padding: 26px;
+  background: var(--md-surface-container-low);
+  border-radius: var(--r-xl);
+}
+.rss-panel-head { display: flex; align-items: center; gap: 14px; }
+.rss-icon {
+  width: 48px; height: 48px; flex: none;
+  display: grid; place-items: center; border-radius: 16px;
+  background: var(--md-secondary-container); color: var(--md-on-secondary-container);
+}
+.rss-icon .icon { width: 24px; height: 24px; }
+.rss-panel-head h2 { font-size: 18px; font-weight: 750; letter-spacing: -.01em; }
+.rss-panel-head p { font-size: 12.5px; color: var(--md-on-surface-variant); margin-top: 2px; }
+.rss-url-row {
+  margin: 18px 0 16px; padding: 13px 16px;
+  background: var(--md-surface-container-high);
+  border: 1px solid color-mix(in srgb, var(--md-outline-variant) 60%, transparent);
+  border-radius: 14px; overflow-x: auto;
+}
+.rss-url {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px; white-space: nowrap; color: var(--md-on-surface);
+}
+.rss-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.rss-actions .btn { min-height: 44px; }
+.rss-preview { margin-top: 30px; }
+.rss-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.rss-list li {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px 2px;
+  border-bottom: 1px solid color-mix(in srgb, var(--md-outline-variant) 45%, transparent);
+}
+.rss-list li:last-child { border-bottom: 0; }
+.rss-list a { font-size: 14.5px; font-weight: 600; color: var(--md-on-surface); }
+.rss-list a:hover { color: var(--md-primary); }
+.rss-list span { font-size: 12px; color: var(--md-on-surface-variant); white-space: nowrap; }
+.rss-hint { margin-top: 14px; font-size: 12px; color: var(--md-on-surface-variant); }
+
+@media (max-width: 720px) {
+  .rss-panel { margin-top: 18px; padding: 18px; border-radius: 22px; }
+  .rss-actions { flex-direction: column; }
+  .rss-actions .btn { width: 100%; }
+  .rss-url { font-size: 12px; }
+}

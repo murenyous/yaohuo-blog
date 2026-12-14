@@ -14,6 +14,7 @@ use App\Lib\Markdown;
 use App\Lib\Str;
 use App\Models\Link as LinkModel;
 use App\Models\LinkRequest;
+use App\Models\Post as PostModel;
 
 final class Page extends Controller
 {
@@ -26,6 +27,20 @@ final class Page extends Controller
             'pageDesc'  => '关于 ' . setting('site_name', ''),
             'html'      => $rendered['html'],
             'toc'       => $rendered['toc'],
+        ]);
+    }
+
+    /** RSS 订阅说明页 */
+    public function rss(): void
+    {
+        $posts = PostModel::paginate(8, 0);
+        $this->view('front/rss', [
+            'activeNav'   => 'rss',
+            'pageTitle'   => 'RSS 订阅',
+            'pageHeading' => 'RSS 订阅',
+            'pageDesc'    => '订阅 ' . (string) setting('site_name', '') . ' 的文章更新',
+            'feedUrl'     => url('rss.xml'),
+            'posts'       => $posts,
         ]);
     }
 

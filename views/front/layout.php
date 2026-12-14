@@ -123,7 +123,7 @@ $themeCss = ':root{' . $vars($tokens['light']) . '}'
         <span>深色模式</span>
         <em class="side-theme-state">跟随系统</em>
       </button>
-      <a class="side-link" href="<?= e(url('rss.xml')) ?>"><?= icon('rss') ?><span>RSS 订阅</span></a>
+      <a class="side-link <?= $activeNav === 'rss' ? 'is-active' : '' ?>" href="<?= e(url('rss')) ?>"><?= icon('rss') ?><span>RSS 订阅</span></a>
       <?php if (!empty($githubUrl)): ?>
         <a class="side-link" href="<?= e($githubUrl) ?>" target="_blank" rel="noopener"><?= icon('link') ?><span>GitHub</span></a>
       <?php endif; ?>
@@ -198,7 +198,7 @@ $themeCss = ':root{' . $vars($tokens['light']) . '}'
             <a href="<?= e($item['url']) ?>"><?= e($item['label']) ?></a>
           <?php endforeach; ?>
           <a href="<?= e(url('archive')) ?>">归档</a>
-          <a href="<?= e(url('rss.xml')) ?>">RSS</a>
+          <a href="<?= e(url('rss')) ?>">RSS</a>
           <?php if (!empty($githubUrl)): ?>
             <a href="<?= e($githubUrl) ?>" target="_blank" rel="noopener">GitHub</a>
           <?php endif; ?>
@@ -213,7 +213,11 @@ $themeCss = ':root{' . $vars($tokens['light']) . '}'
           </span>
           <?php if ($footerText !== ''): ?><span><?= e($footerText) ?></span><?php endif; ?>
           <?php if ($beian !== ''): ?>
-            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener"><?= e($beian) ?></a>
+            <?php if (!empty($beianUrl)): ?>
+              <a href="<?= e($beianUrl) ?>" target="_blank" rel="noopener"><?= e($beian) ?></a>
+            <?php else: ?>
+              <span><?= e($beian) ?></span>
+            <?php endif; ?>
           <?php endif; ?>
         </div>
       </div>

@@ -69,7 +69,7 @@
 
       <div class="sidebar-block">
         <h3 class="sidebar-title">订阅</h3>
-        <a class="rss-card" href="<?= e(url('rss.xml')) ?>">
+        <a class="rss-card" href="<?= e(url('rss')) ?>">
           <?= icon('rss') ?>
           <div><strong>RSS 订阅</strong><span>用阅读器追更</span></div>
         </a>

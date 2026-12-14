@@ -27,6 +27,6 @@
 
   <div class="about-links">
     <a class="btn btn-tonal" href="<?= e(url('posts')) ?>"><?= icon('article') ?>看看文章</a>
-    <a class="btn btn-outline" href="<?= e(url('rss.xml')) ?>"><?= icon('rss') ?>订阅 RSS</a>
+    <a class="btn btn-outline" href="<?= e(url('rss')) ?>"><?= icon('rss') ?>订阅 RSS</a>
   </div>
 </div>

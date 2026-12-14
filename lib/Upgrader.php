@@ -10,7 +10,7 @@ use Throwable;
 
 final class Upgrader
 {
-    public const VERSION = 3;
+    public const VERSION = 4;
 
     public static function run(): void
     {
@@ -61,6 +61,7 @@ final class Upgrader
                 'mail_to'             => '',
                 'mail_notify_link'    => '1',
                 'mail_notify_comment' => '1',
+                'site_beian_url'      => 'https://beian.miit.gov.cn/',
             ];
             $all = Settings::all();
             foreach ($defaults as $key => $value) {
